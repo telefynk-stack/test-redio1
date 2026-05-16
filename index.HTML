@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Радио + Чат + VK App</title>
+
+    <!-- Стили RadioHeart -->
+    <link rel="stylesheet" href="https://player.radioheart.ru/css/app.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .block {
+            background: #1e1e1e;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        #chatovod280428 {
+            min-height: 450px;
+        }
+
+        a {
+            color: #4da6ff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎵 Радио + Чат</h1>
+
+    <!-- Блок радио -->
+    <div class="block">
+        <h2>Радио</h2>
+
+        <div id="radioheart-player"
+            class="extra-chrome"
+            data-stream="https://listen.myrh.ru/id085289"
+            data-autostart="false"
+            data-volume="0.5"
+            data-playtext="Нажмите play для начала воспроизведения">
+
+            <div class="play-pause-container">
+                <div class="current-song marquee"
+                     id="radioheart-player-current-song"
+                     data-marquee="">
+                </div>
+
+                <div class="play" id="radioheart-player-play"></div>
+                <div class="pause hidden" id="radioheart-player-pause"></div>
+                <div class="volume" id="radioheart-player-volume"></div>
+                <div class="mutecontrol active" id="radioheart-player-mute"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок чат -->
+    <div class="block">
+        <h2>Чат</h2>
+        <div id="chatovod280428"></div>
+        <p>
+            <a href="https://chatovod.ru/" target="_blank">
+                Создать свой чат
+            </a> — это просто.
+        </p>
+    </div>
+</div>
+
+<!-- JS RadioHeart -->
+<script src="https://player.radioheart.ru/js/app.js"></script>
+
+<!-- Chatovod -->
+<script>
+(function () {
+    var po = document.createElement('script');
+    po.type = 'text/javascript';
+    po.charset = "UTF-8";
+    po.async = true;
+    po.src = (document.location.protocol === 'https:' ? 'https:' : 'http:')
+        + '//1boltalka.chatovod.ru/widget.js?height=450&divId=chatovod280428';
+
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(po, s);
+})();
+</script>
+
+<!-- VK Bridge -->
+<script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+<script>
+    vkBridge.send('VKWebAppInit')
+        .then(() => {
+            console.log('VK Bridge инициализирован');
+        })
+        .catch((err) => {
+            console.error('Ошибка инициализации VK Bridge:', err);
+        });
+</script>
+
+</body>
+</html>
